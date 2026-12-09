@@ -24,7 +24,7 @@ export interface InvokeOptions {
 // ── Non-streaming (used by hint route) ───────────────────────
 export async function invokeClaude(opts: InvokeOptions): Promise<string> {
   const { systemPrompt, messages, maxTokens = 1024, temperature = 0.3 } = opts
-  const model = process.env.GROQ_MODEL ?? 'llama-3.3-70b-versatile'
+  const model = process.env.GROQ_MODEL ?? 'openai/gpt-oss-120b'
 
   try {
     const response = await getClient().chat.completions.create({
@@ -55,7 +55,7 @@ export async function invokeClaudeStream(
   res:  Response,
 ): Promise<string> {
   const { systemPrompt, messages, maxTokens = 1200, temperature = 0.5 } = opts
-  const model = process.env.GROQ_MODEL ?? 'llama-3.3-70b-versatile'
+  const model = process.env.GROQ_MODEL ?? 'openai/gpt-oss-120b'
 
   // Set SSE headers
   res.setHeader('Content-Type',  'text/event-stream')
